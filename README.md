@@ -49,7 +49,12 @@
 
 ## 四、声音与无线
 
-- **麦克风**　TGLDmic.kext 0.5.0 还需要匹配的 [TGLDmic HAL 组件](https://github.com/labrouss/TGLDmic/releases)。若已安装且能录音，无需重复安装。重启后在系统设置 → 声音 → 输入中选 Internal Microphone (TGLDmic)，用 QuickTime 录音试听。不要为修复 Siri 删除 AppleALC 或 SimpleHDA。
+- **麦克风**　TGLDmic.kext 0.5.0 还需要匹配的 [TGLDmic HAL 组件](https://github.com/labrouss/TGLDmic/releases)。若已安装且能录音，无需重复安装。重启后在系统设置 → 声音 → 输入中选 Internal Microphone (TGLDmic)，
+修复Siri语音打开 音频 MIDI 设置
+点击左下角 +。
+选择「创建聚集设备」。
+只勾选Internal Microphone (TGLDmic)
+在设置→ 声音 →输入中选 聚合设备
 - **无线**　使用 [ForbiddenItlwm 0.8.0-alpha.2 和 BTLEAdvFixup 0.9.15](https://github.com/retropineaple/ForbiddenItlwm/releases/tag/v0.8.0-alpha.2)。联网正常不代表 AirDrop 可用。升级 macOS 前，按上游要求先从 boot-args 去掉 `-btleadv` 和 `-btleadvnodupfilter` 并启动一次，核对新构建支持情况。
 - **检查**　在解压目录打开终端，执行 `/bin/bash Check.command`。脚本仅读取状态。提交反馈前遮盖序列号、UUID 和网络地址。
 - **USB**　UTBMap 来自这台机器。若摄像头、蓝牙或接口缺失，请按本机使用 [USBToolBox](https://github.com/USBToolBox/tool) 重新定制。
