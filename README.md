@@ -56,7 +56,8 @@
 只勾选Internal Microphone (TGLDmic)
 在设置→ 声音 →输入中选 聚合设备
 - **无线**　使用 [ForbiddenItlwm 0.8.0-alpha.2 和 BTLEAdvFixup 0.9.15](https://github.com/retropineaple/ForbiddenItlwm/releases/tag/v0.8.0-alpha.2)。联网正常不代表 AirDrop 可用。升级 macOS 前，按上游要求先从 boot-args 去掉 `-btleadv` 和 `-btleadvnodupfilter` 并启动一次，核对新构建支持情况。
-- - **核显**　通过引导后安装WhateverXe的pkg  https://github.com/b00t0x/WhateverXe-Graphics/releases首次开机在锁屏界面会出现绿色条纹
+- **核显**　通过引导后安装WhateverXe的pkg  https://github.com/b00t0x/WhateverXe-Graphics/releases
+首次开机在锁屏界面会出现绿色条纹
 - **检查**　在解压目录打开终端，执行 `/bin/bash Check.command`。脚本仅读取状态。提交反馈前遮盖序列号、UUID 和网络地址。
 - **USB**　UTBMap 来自这台机器。若摄像头、蓝牙或接口缺失，请按本机使用 [USBToolBox](https://github.com/USBToolBox/tool) 重新定制。
 
