@@ -13,11 +13,11 @@
 | 项目 | 硬件及状态 |
 | --- | --- |
 | 处理器 | Intel Core i5-1135G7，Tiger Lake |
-| 显示 | Intel 核显，使用 WhateverXe。锁屏曾出现绿条，硬件加速和外接显示未完整验证 |
-| 输入 | 自带键盘和触摸板可用，未确认全部手势 |
-| 网络 | Intel AX201 可联网，蓝牙控制器已识别。隔空投送双方无法发现，屏幕镜像未验证成功 |
+| 显示 | Intel 核显，使用 WhateverXe。首次开机锁屏会出现绿条，硬件加速和外接显示未完整验证 |
+| 输入 | 自带键盘和触摸板可用|
+| 网络 | Intel AX201 可联网，蓝牙控制器已识别。隔空投送暂未验证，屏幕镜像验证成功|
 | 声音 | Realtek ALC257，保留 alcid=11。扬声器和普通应用录音可用，数字麦克风需配套 HAL |
-| Siri | 实测选到了 AppleHDA 输入，语音识别仍有问题 |
+| Siri | 需要配置 |
 | 其他 | 电池显示、休眠唤醒、摄像头及有线网络请按本机验证 |
 
 ## 一、准备与备份
@@ -56,13 +56,13 @@
 只勾选Internal Microphone (TGLDmic)
 在设置→ 声音 →输入中选 聚合设备
 - **无线**　使用 [ForbiddenItlwm 0.8.0-alpha.2 和 BTLEAdvFixup 0.9.15](https://github.com/retropineaple/ForbiddenItlwm/releases/tag/v0.8.0-alpha.2)。联网正常不代表 AirDrop 可用。升级 macOS 前，按上游要求先从 boot-args 去掉 `-btleadv` 和 `-btleadvnodupfilter` 并启动一次，核对新构建支持情况。
-- - **麦核显**　通过引导后安装WhateverXe的pkg  https://github.com/b00t0x/WhateverXe-Graphics/releases首次开机在锁屏界面会出现绿色条纹
+- - **核显**　通过引导后安装WhateverXe的pkg  https://github.com/b00t0x/WhateverXe-Graphics/releases首次开机在锁屏界面会出现绿色条纹
 - **检查**　在解压目录打开终端，执行 `/bin/bash Check.command`。脚本仅读取状态。提交反馈前遮盖序列号、UUID 和网络地址。
 - **USB**　UTBMap 来自这台机器。若摄像头、蓝牙或接口缺失，请按本机使用 [USBToolBox](https://github.com/USBToolBox/tool) 重新定制。
 
 ## 五、回退与参考
 
-试启动失败时拔掉备用盘，按 F12 选择原引导。若已迁移至硬盘，从保留的启动盘进入系统，恢复备份的 BOOT 和 OC。无需格式化 EFI 分区。详细启动文字来自本版保留的 `-v` 参数。
+试启动失败时拔掉备用盘，按 F12 选择原引导。若已迁移至硬盘，从保留的启动盘进入系统，恢复备份的 BOOT 和 OC。无需格式化 EFI 分区。详细启动文字来自本版保留的 `-v` 参数，开了debug请自行关闭。
 
 压缩包内附第一层菜单源码（Source）与第三方许可（EFI/ThirdPartyLicenses） · [OpenCore](https://github.com/acidanthera/OpenCorePkg) · [AppleALC](https://github.com/acidanthera/AppleALC) · [参考的 G83 项目](https://github.com/xiananliu/g83-11gen-hackintosh-tahoe-efi)
 
