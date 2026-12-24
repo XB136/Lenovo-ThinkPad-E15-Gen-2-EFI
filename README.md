@@ -47,7 +47,7 @@
 3. 第一层按 **1** 或等待 5 秒直接进入 Windows。不要在第二层 OpenCore 中选 Windows，避免已遇到的 ACPI_BIOS_ERROR。若无法唯一定位 Windows 引导，按 F12 直接选择 Windows Boot Manager。
 4. 先测试两套系统、键盘、触摸板、网络和音频。确认正常后再考虑迁移到内置盘。备份已有 BOOT 和 OC 后替换这两个目录，保留 Microsoft 及其他系统目录。若固件仍直接进入 Windows，可继续使用 F12 选择对应 EFI 启动项。
 
-## 四、声音与无线
+## 四、声音与无线核显
 
 - **麦克风**　TGLDmic.kext 0.5.0 还需要匹配的 [TGLDmic HAL 组件](https://github.com/labrouss/TGLDmic/releases)。若已安装且能录音，无需重复安装。重启后在系统设置 → 声音 → 输入中选 Internal Microphone (TGLDmic)，
 修复Siri语音打开 音频 MIDI 设置
@@ -56,6 +56,7 @@
 只勾选Internal Microphone (TGLDmic)
 在设置→ 声音 →输入中选 聚合设备
 - **无线**　使用 [ForbiddenItlwm 0.8.0-alpha.2 和 BTLEAdvFixup 0.9.15](https://github.com/retropineaple/ForbiddenItlwm/releases/tag/v0.8.0-alpha.2)。联网正常不代表 AirDrop 可用。升级 macOS 前，按上游要求先从 boot-args 去掉 `-btleadv` 和 `-btleadvnodupfilter` 并启动一次，核对新构建支持情况。
+- - **麦核显**　通过引导后安装WhateverXe的pkg  https://github.com/b00t0x/WhateverXe-Graphics/releases首次开机在锁屏界面会出现绿色条纹
 - **检查**　在解压目录打开终端，执行 `/bin/bash Check.command`。脚本仅读取状态。提交反馈前遮盖序列号、UUID 和网络地址。
 - **USB**　UTBMap 来自这台机器。若摄像头、蓝牙或接口缺失，请按本机使用 [USBToolBox](https://github.com/USBToolBox/tool) 重新定制。
 
